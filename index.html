@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #ffe6f0;
+    padding-top: 60px;
+  }
+
+  img {
+    width: 220px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    color: #ff4081;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 15px;
+  }
+
+  #yes {
+    background: #ff4d88;
+    color: white;
+    transition: all 0.3s ease;
+  }
+
+  #no {
+    background: #ccc;
+  }
+</style>
+</head>
+
+<body>
+
+<img src="https://i.imgur.com/6XGQK0B.png" alt="cute">
+
+<h1 id="text">Will you be my Valentine? 💘</h1>
+
+<button id="yes" onclick="yesClick()">Yes 💖</button>
+<button id="no" onclick="noClick()">No 🙄</button>
+
+<script>
+let noCount = 0;
+const texts = [
+  "Are you sure? 😳",
+  "Really sure?? 🥺",
+  "Don’t break my heart 💔",
+  "Think again 😭",
+  "Last chance 😠"
+];
+
+function noClick() {
+  noCount++;
+  document.getElementById("text").innerText =
+    texts[noCount % texts.length];
+
+  let yesBtn = document.getElementById("yes");
+  let size = 18 + noCount * 6;
+  yesBtn.style.fontSize = size + "px";
+}
+
+function yesClick() {
+  document.body.innerHTML = `
+    <h1 style="color:#ff4081;font-size:48px;">YAYYYYY 💖🥰</h1>
+    <p style="font-size:24px;">You made my day 😍</p>
+  `;
+}
+</script>
+
+</body>
+</html>
